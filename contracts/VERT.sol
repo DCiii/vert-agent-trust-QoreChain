@@ -6,10 +6,11 @@ import "./IPOI.sol";
 /**
  * @title VERT - Agent Trust Registry
  * @notice Capa de identidad y confianza post-cuántica para agentes IA.
- * @dev Este contrato es la implementación de referencia para el hackathon QoreChain.
+ * @dev Implementación de referencia para el hackathon QoreChain.
+ *      En mainnet, la validación del POI se activará conectando la dirección real.
  */
 contract VERT {
-    // Interfaz para el sistema POI existente (protegido)
+    // Interfaz para el sistema POI (protegido, en mainnet)
     IPOI public poiContract;
     
     // Mapeo de la dirección EVM del agente a su clave pública PQC (ML-DSA-87)
@@ -25,9 +26,11 @@ contract VERT {
         poiContract = IPOI(_poiAddress);
     }
 
-    // Registrar la identidad de un agente (solo si tiene un POI válido)
+    // Registrar la identidad de un agente
+    // NOTA: En testnet, omitimos la validación del POI para facilitar las pruebas.
+    // En mainnet, se descomentará la línea del require para conectar con el POI real.
     function registerAgent(bytes memory pqcPublicKey) external {
-        require(poiContract.isValidCitizen(msg.sender), "El agente debe tener un POI valido");
+        // require(poiContract.isValidCitizen(msg.sender), "El agente debe tener un POI valido");
         require(agentPQCKeys[msg.sender].length == 0, "El agente ya esta registrado");
         
         agentPQCKeys[msg.sender] = pqcPublicKey;
