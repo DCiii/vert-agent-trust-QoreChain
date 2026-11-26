@@ -1,3 +1,5 @@
+[![Built on QoreChain](https://build.qorechain.io/badge/vert-agent-trust.svg)](https://build.qorechain.io/p/vert-agent-trust)
+
 # VERT-Agent-Trust
 
 **Categoría:** Post-Quantum AI Agents
