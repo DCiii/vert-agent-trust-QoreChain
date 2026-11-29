@@ -33,6 +33,9 @@ Este proyecto fue construido con el apoyo de:
 - **Contratos:** Solidity ^0.8.20, Hardhat 3
 - **Hardware:** Raspberry Pi OS (64-bit), Node.js v20, ethers.js v6
 
+- Acceso secuencial.
+- Red y Acceso Remoto: Tailscale (VPN mesh) para acceso seguro al hardware desde cualquier red.
+
 ## 📍 Enlaces y Direcciones
 - **Contrato VERT (Testnet):** [0xC978096c3Eb29f452F0E91546843BFd8986EA4f0](https://explore.qore.network/address/0xC978096c3Eb29f452F0E91546843BFd8986EA4f0)
 - **Transacción de Decisión:** [0xf376e0009f39925cd21937bcc03f4a3616332a1c6806fd7815410371ab07a34f](https://explore.qore.network/tx/0xf376e0009f39925cd21937bcc03f4a3616332a1c6806fd7815410371ab07a34f)
