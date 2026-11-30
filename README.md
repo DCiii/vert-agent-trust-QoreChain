@@ -11,6 +11,13 @@ En QoreChain, los agentes de IA pueden ser hackeados o suplantados si no tienen 
 - **IPOI.sol:** Interfaz que conecta VERT con el ecosistema PANOR GUARD (lógica protegida).
 - **Raspberry Pi Agent:** Hardware físico que firma transacciones en QoreChain.
 
+  ## 🔍 Verificación en Cadena (On-Chain Verification)
+El agente físico (Raspberry Pi) no solo envía transacciones a la blockchain, sino que también **consulta el estado de seguridad en tiempo real** utilizando el precompile `pqcKeyStatus` (0x0A02) de QoreChain.
+
+- Lectura del estado PQC:** El script `verify-pqc.js` consulta la cadena para verificar si una cuenta tiene una clave ML-DSA-87 registrada y su estado de posesión.
+- **Resultado:** El agente puede validar que su identidad post-cuántica está activa antes de tomar decisiones, garantizando que solo los agentes autorizados operen en el ecosistema.
+- **Comando de verificación:** `node verify-pqc.js`
+
 ## 🚀 Mainnet Roadmap (Fase 2)
 El despliegue actual en la testnet Diana es solo el comienzo. Para la migración a Mainnet, el proyecto escalará manteniendo una arquitectura de identidad centrada en la marca, permitiendo una lectura natural y semántica en la nueva era de la Web3.
 
